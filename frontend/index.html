@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Photo App</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <h1>Photo App</h1>
+      <span class="header-sub">AI-powered image search</span>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Directory Picker -->
+    <section class="card dir-section">
+      <div class="card-label">Photo Directories</div>
+      <div class="dir-row">
+        <input id="dir-input" type="text" placeholder="Paste folder path, e.g. /Users/you/Pictures" spellcheck="false" />
+        <button id="browse-btn">Browse…</button>
+        <button id="dir-btn">Add</button>
+      </div>
+      <div id="folder-chips" class="folder-chips"></div>
+      <div id="dir-status" class="dir-status"></div>
+    </section>
+
+    <!-- Index Progress -->
+    <section id="index-section" class="card index-section" style="display:none">
+      <div class="card-label">Indexing Images</div>
+      <div class="progress-bar-bg"><div id="index-bar"></div></div>
+      <div id="index-label" class="progress-label"></div>
+      <div id="index-current" class="index-current"></div>
+      <button id="stop-btn" style="margin-top:12px; background:#991b1b;">Stop Indexing</button>
+    </section>
+
+    <!-- Search -->
+    <section class="card search-section">
+      <div class="card-label">Search</div>
+      <div class="search-wrapper">
+        <div class="search-row">
+          <input id="search-input" type="text" placeholder="Describe what you're looking for, e.g. group photo dinner" autocomplete="off" />
+          <button id="search-btn">Search</button>
+        </div>
+        <div id="search-history" class="search-history" style="display:none"></div>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section id="results-section" style="display:none">
+      <div class="results-header">
+        <span id="results-count"></span>
+      </div>
+      <div id="results-grid" class="results-grid"></div>
+    </section>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox" style="display:none">
+      <div class="lightbox-bg" id="lightbox-bg"></div>
+      <div class="lightbox-inner">
+        <div class="lightbox-toolbar">
+          <button class="lightbox-close" id="lightbox-close">✕</button>
+          <button class="lightbox-reveal-btn" id="lightbox-reveal">Reveal in Finder</button>
+        </div>
+        <img id="lightbox-img" src="" alt="" />
+        <div id="lightbox-caption" class="lightbox-caption"></div>
+        <div id="lightbox-desc" class="lightbox-desc"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
