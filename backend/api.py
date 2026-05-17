@@ -9,6 +9,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse, Response
 from backend.database import init_db, search_photos, get_index_stats
 from backend.indexer import run_indexing, get_index_state, scan_images, stop_indexing
+from config import OPENAI_API_KEY
 
 app = FastAPI(title="Photo App")
 
@@ -51,6 +52,11 @@ def start_index(body: dict):
     directory = body.get("directory", "").strip()
     if not directory or not os.path.isdir(directory):
         return {"error": "Invalid directory path"}
+    if not OPENAI_API_KEY:
+        return {
+            "error": "missing_openai_api_key",
+            "message": "OpenAI API key is not configured. Add OPENAI_API_KEY to .env before indexing photos.",
+        }
     threading.Thread(target=run_indexing, args=(directory,), daemon=True).start()
     return {"status": "indexing started", "directory": directory}
 

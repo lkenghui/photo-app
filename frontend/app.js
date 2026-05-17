@@ -93,11 +93,18 @@ async function startIndexing(dir) {
   section.style.display = "block";
 
   try {
-    await fetchJSON("/api/index", {
+    const data = await fetchJSON("/api/index", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ directory: dir }),
     });
+    if (data.error === "missing_openai_api_key") {
+      document.getElementById("index-section").style.display = "none";
+      const status = document.getElementById("dir-status");
+      status.className = "dir-status err";
+      status.textContent = data.message;
+      return;
+    }
     pollIndexing();
   } catch (e) {
     console.error("Failed to start indexing", e);
@@ -120,6 +127,13 @@ function pollIndexing() {
       if (!state.running) {
         clearInterval(indexPollInterval);
         indexPollInterval = null;
+        if (state.current === "OpenAI API key missing") {
+          label.textContent = "OpenAI API key is not configured.";
+          current.textContent = "Add OPENAI_API_KEY to .env before indexing photos.";
+          document.getElementById("dir-status").textContent =
+            "OpenAI API key is not configured. Existing indexed photos can still be searched.";
+          return;
+        }
         label.textContent = `Indexing stopped — ${state.processed} images indexed so far.`;
         current.textContent = "";
         const stopBtn = document.getElementById("stop-btn");

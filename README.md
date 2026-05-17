@@ -19,3 +19,15 @@ Set `OPENAI_API_KEY` in `.env` before indexing photos. The app can open and sear
 ```
 
 The app starts at `http://127.0.0.1:8001/`.
+
+## Without An API Key
+
+The app can load and search any photos already indexed in `data/photos.db`. Adding a new folder for AI indexing requires `OPENAI_API_KEY`; without it, the app will show a clear setup message instead of starting an indexing job.
+
+## Test
+
+```bash
+.venv/bin/python -m unittest discover
+```
+
+Do not commit `.env`, local databases, virtual environments, bytecode caches, or `.DS_Store`.
