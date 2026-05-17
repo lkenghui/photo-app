@@ -30,4 +30,23 @@ The app can load and search any photos already indexed in `data/photos.db`. Addi
 .venv/bin/python -m unittest discover
 ```
 
+## Deploy
+
+This app is primarily designed for local use because it indexes image files from your Mac and can open Finder. A hosted deployment can load the web UI and database, but it will not be able to browse or reveal files on your local machine.
+
+Required environment variables for AI indexing:
+
+```bash
+OPENAI_API_KEY=...
+OPENAI_VISION_MODEL=gpt-5.2
+```
+
+Recommended local start command:
+
+```bash
+python run.py
+```
+
+The app stores indexed descriptions in local SQLite (`data/photos.db`). Keep that database local unless you intentionally want to migrate indexed photo metadata.
+
 Do not commit `.env`, local databases, virtual environments, bytecode caches, or `.DS_Store`.
